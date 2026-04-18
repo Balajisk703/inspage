@@ -1,6 +1,12 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Instagram, Twitter, Facebook, Linkedin, Send, MessageSquareMore } from "lucide-react";
+import { Instagram, Facebook, Linkedin, Send } from "lucide-react";
+
+const XLogo = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.006 3.75H5.039z" />
+    </svg>
+);
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();
@@ -12,23 +18,22 @@ const Footer = () => {
     };
 
     const socialLinks = [
-        { icon: Instagram, href: "#", label: "Instagram" },
-        { icon: Twitter, href: "#", label: "Twitter" },
-        { icon: Facebook, href: "#", label: "Facebook" },
-        { icon: Linkedin, href: "#", label: "LinkedIn" },
+        { icon: Instagram, href: "https://www.instagram.com/techvaseegrah/", label: "Instagram" },
+        { icon: XLogo, href: "https://x.com/Tech_Vaseegrah", label: "X" },
+        { icon: Facebook, href: "https://www.facebook.com/people/Tech-Vaseegrah/", label: "Facebook" },
+        { icon: Linkedin, href: "https://www.linkedin.com/company/tech-vaseegrah/", label: "LinkedIn" },
     ];
 
     return (
-        <footer className="bg-[#FF5722] text-white relative overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6 py-10 md:py-16 relative">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-8 gap-y-8 md:gap-y-12">
-                    {/* Brand Section */}
+        <footer className="bg-gradient-to-br from-[#f58e17] via-[#f05a28] to-[#d12502] text-white relative overflow-hidden">
+            <div className="w-full px-6 md:px-12 lg:px-24 py-8 md:py-10 relative">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-8 gap-y-6 md:gap-y-8">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6 }}
-                        className="lg:col-span-2 space-y-6"
+                        className="lg:col-span-2 space-y-4"
                     >
                         <motion.a
                             href="/"
@@ -36,15 +41,17 @@ const Footer = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                         >
-                            <img src="./footeri.png" alt="InstaXbot Logo" className="w-8 h-8 relative object-contain" />
+                            <div className="bg-white rounded-xl p-1.5 shadow-sm">
+                                <img src="/icons/logo.png" alt="Instaxbot Logo" className="w-8 h-8 object-contain" />
+                            </div>
                             <div className="flex items-center">
-                                <span className="text-xl font-black text-white tracking-tight">InstaX</span>
-                                <span className="text-xl font-bold text-white/90 tracking-tight">bot</span>
+                                <span className="text-xl font-black text-white tracking-tight">INSTA</span>
+                                <span className="text-xl font-bold text-white/90 tracking-tight ml-0.5">XBOT</span>
                             </div>
                         </motion.a>
                         <p className="text-white/80 max-w-sm leading-relaxed text-sm">
-                            Transform your Instagram business with automated messaging and
-                            intelligent customer engagement tools powered by cutting-edge AI technology.
+                            Empowering creators with AI-powered Instagram growth 
+                            and smart chat automation for businesses worldwide.
                         </p>
                         <div className="flex space-x-4">
                             {socialLinks.map((social) => (
@@ -62,7 +69,6 @@ const Footer = () => {
                         </div>
                     </motion.div>
 
-                    {/* Links Sections */}
                     {Object.entries(footerLinks).map(([category, links], index) => (
                         <motion.div
                             key={category}
@@ -72,7 +78,7 @@ const Footer = () => {
                             transition={{ duration: 0.6, delay: index * 0.1 }}
                             className="lg:col-span-1"
                         >
-                            <h3 className="text-xs font-black text-white uppercase tracking-widest mb-4 md:mb-6">
+                            <h3 className="text-xs font-black text-white uppercase tracking-widest mb-3 md:mb-4">
                                 {category}
                             </h3>
                             <ul className="space-y-2 md:space-y-4">
@@ -91,7 +97,6 @@ const Footer = () => {
                         </motion.div>
                     ))}
 
-                    {/* Newsletter Section - Now part of the main grid */}
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -99,10 +104,10 @@ const Footer = () => {
                         transition={{ duration: 0.6, delay: 0.4 }}
                         className="lg:col-span-1"
                     >
-                        <h3 className="text-xs font-black text-white uppercase tracking-widest mb-4 md:mb-6">
+                        <h3 className="text-xs font-black text-white uppercase tracking-widest mb-3 md:mb-4">
                             Newsletter
                         </h3>
-                        <p className="text-[11px] text-white/80 mb-4 md:mb-6 leading-relaxed">
+                        <p className="text-[11px] text-white/80 mb-3 md:mb-4 leading-relaxed">
                             Subscribe for latest updates.
                         </p>
                         <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
@@ -124,30 +129,41 @@ const Footer = () => {
                     </motion.div>
                 </div>
 
-                {/* Bottom Section */}
                 <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.6 }}
-                    className="mt-10 md:mt-16 border-t border-white/20 pt-6 md:pt-8"
+                    className="mt-8 md:mt-10 border-t border-white/20 pt-4 md:pt-6"
                 >
-                    <div className="flex flex-col sm:flex-row justify-between items-center">
-                        <p className="text-white/60 text-sm">
-                            © {currentYear} InstaBot. All rights reserved.
-                        </p>
-                        <div className="mt-4 sm:mt-0">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                        <div className="flex flex-col items-start gap-4">
+                            <div className="bg-white rounded-lg overflow-hidden border-y-[6px] border-x-[8px] border-white">
+                                <img
+                                    src="/techvaseegrah.jpg.png?v=3"
+                                    alt="Tech Vaseegrah"
+                                    className="block h-auto w-full max-w-[120px] object-contain scale-[1.15]"
+                                />
+                            </div>
+                            <p className="text-white/60 text-sm">
+                                © {currentYear} Instaxbot. All rights reserved.
+                            </p>
+                        </div>
+                        <div className="mt-2 sm:mt-0">
                             <ul className="flex space-x-8">
-                                {["Privacy Policy", "Terms of Service", "Cookie Policy"].map((item) => (
+                                {[
+                                    { label: "Privacy Policy", href: "/privacy-policy" },
+                                    { label: "Terms of Service", href: "/terms-of-service" },
+                                ].map((item) => (
                                     <motion.li
-                                        key={item}
+                                        key={item.label}
                                         whileHover={{ y: -2 }}
                                     >
                                         <a
-                                            href="#"
+                                            href={item.href}
                                             className="text-sm text-white/60 hover:text-white transition-colors"
                                         >
-                                            {item}
+                                            {item.label}
                                         </a>
                                     </motion.li>
                                 ))}

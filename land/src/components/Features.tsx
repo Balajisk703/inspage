@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useTransform, useMotionTemplate } from "framer-motion";
 import {
   MessageSquareMore,
   ShoppingCart,
@@ -185,30 +185,56 @@ const Features = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xl flex items-center justify-center z-50 p-4"
             onClick={closeFeaturePopup}
           >
             <motion.div
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              className="bg-white rounded-[2rem] p-8 max-w-lg w-full shadow-2xl relative"
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              className="bg-white rounded-[2.5rem] p-8 sm:p-12 max-w-2xl w-full shadow-2xl relative overflow-hidden border border-white"
               onClick={(e) => e.stopPropagation()}
             >
-              <button onClick={closeFeaturePopup} className="absolute right-6 top-6 p-2 hover:bg-orange-50 rounded-full transition-colors">
-                <X className="w-6 h-6 text-gray-400" />
+              <button
+                onClick={closeFeaturePopup}
+                className="absolute right-8 top-8 p-3 bg-gray-50 hover:bg-orange-100 rounded-full transition-colors z-20 group"
+              >
+                <X className="w-6 h-6 text-gray-400 group-hover:text-orange-600 transition-colors" />
               </button>
-              <div className="flex items-center space-x-4 mb-6">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${selectedFeature.color} flex items-center justify-center`}>
-                  <selectedFeature.icon className="w-7 h-7 text-white" />
+
+              <div className="relative z-10">
+                <div className="flex items-center space-x-6 mb-8">
+                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${selectedFeature.color} shadow-lg flex items-center justify-center`}>
+                    <selectedFeature.icon className="w-8 h-8 text-white" />
+                  </div>
+                  <h3 className="text-3xl font-black text-gray-900 tracking-tight">{selectedFeature.title}</h3>
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">{selectedFeature.title}</h3>
-              </div>
-              <p className="text-gray-600 text-lg leading-relaxed mb-8">{selectedFeature.promoContent}</p>
-              <div className="bg-orange-50 p-5 rounded-2xl border border-orange-100">
-                <p className="text-orange-800 font-extrabold flex items-center">
-                  <Zap className="w-5 h-5 mr-2 fill-current" />
-                  IMPACT: {selectedFeature.stats}
+
+                <p className="text-gray-600 text-lg leading-relaxed mb-8">
+                  {selectedFeature.promoContent}
                 </p>
+
+                <div className="bg-orange-50/50 p-6 rounded-3xl border border-orange-100 mb-8">
+                  <p className="text-orange-800 font-extrabold flex items-center text-lg">
+                    <Zap className="w-6 h-6 mr-3 fill-orange-500 text-orange-500 animate-pulse" />
+                    IMPACT: {selectedFeature.stats}
+                  </p>
+                </div>
+
+                <div className="flex justify-center sm:justify-start">
+                  <button
+                    onClick={() => { closeFeaturePopup(); scrollToSection("pricing"); }}
+                    className="px-10 py-4 bg-gradient-to-r from-orange-500 to-red-600 text-white font-black rounded-2xl shadow-xl shadow-orange-200 hover:scale-105 active:scale-95 transition-transform"
+                  >
+                    GET STARTED NOW
+                  </button>
+                </div>
+              </div>
+
+              {/* Decorative Subtle Background Icon */}
+              <div className="absolute top-0 right-0 p-12 opacity-[0.03] z-0 pointer-events-none text-gray-900">
+                <selectedFeature.icon className="w-80 h-80" strokeWidth={1} />
               </div>
             </motion.div>
           </motion.div>
@@ -219,45 +245,62 @@ const Features = () => {
 };
 
 const FeatureCard = ({ feature, index, mouseX, mouseY, onClick }: any) => {
-  const x = useTransform(mouseX, [0, 1], [(index % 3 - 1) * -10, (index % 3 - 1) * 10]);
-  const y = useTransform(mouseY, [0, 1], [index < 3 ? -10 : 10, index < 3 ? 10 : -10]);
+  // 3D Tilt Transforms
+  const rotateX = useTransform(mouseY, [0, 1], [10, -10]);
+  const rotateY = useTransform(mouseX, [0, 1], [-10, 10]);
+
+  // Dynamic Reflection Gloss
+  const reflection = useMotionTemplate`radial-gradient(
+    600px circle at ${useTransform(mouseX, [0, 1], [0, 100])}% ${useTransform(mouseY, [0, 1], [0, 100])}%, 
+    rgba(255, 255, 255, 0.3), 
+    transparent 80%
+  )`;
 
   return (
-    <motion.div
-      style={{ x, y }}
-      className="group relative bg-white p-8 rounded-3xl shadow-sm border border-gray-100 transition-all duration-300 flex flex-col h-full hover:shadow-xl hover:-translate-y-1"
-    >
-      <div className="relative z-10 flex flex-col h-full">
-        <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} p-3 shadow-lg flex items-center justify-center mb-6`}>
-          <feature.icon className="w-8 h-8 text-white" />
+    <div style={{ perspective: "1200px" }} className="h-full">
+      <motion.div
+        style={{ rotateX, rotateY }}
+        whileHover={{ scale: 1.02 }}
+        onClick={onClick}
+        className="group relative bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-gray-100 transition-all duration-300 flex flex-col h-full hover:shadow-2xl cursor-pointer overflow-hidden transform-gpu"
+      >
+        {/* Dynamic Reflection Overlay */}
+        <motion.div
+          className="absolute inset-0 z-20 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          style={{ background: reflection }}
+        />
+
+        {/* Subtle Background Watermark Icon */}
+        <div className="absolute -top-6 -right-6 text-gray-900 opacity-[0.03] transition-transform duration-700 ease-in-out transform group-hover:scale-110 group-hover:-rotate-12 z-0">
+          <feature.icon className="w-48 h-48" strokeWidth={1} />
         </div>
 
-        <div className="flex-grow space-y-4">
-          <div className="flex items-center">
-            <span className="px-3 py-1 bg-orange-50 rounded-full text-[10px] font-black uppercase tracking-wider text-orange-600 border border-orange-100">
-              {feature.stats}
-            </span>
+        <div className="relative z-10 flex flex-col h-full">
+          <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} p-3 shadow-lg flex items-center justify-center mb-8`}>
+            <feature.icon className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-2xl font-black text-gray-900 leading-tight">
-            {feature.title}
-          </h3>
-          <p className="text-gray-600 leading-relaxed text-base">
-            {feature.description}
-          </p>
-        </div>
 
-        <div
-          className="flex items-center text-orange-600 font-bold group/link cursor-pointer pt-6 mt-6 border-t border-gray-50 uppercase text-xs tracking-widest"
-          onClick={onClick}
-        >
-          <span className="relative">
-            Learn more
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 group-hover/link:w-full transition-all duration-300" />
-          </span>
-          <ArrowRight className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform" />
+          <div className="flex-grow space-y-4">
+            <h3 className="text-2xl font-black text-gray-900 leading-tight">
+              {feature.title}
+            </h3>
+            <p className="text-gray-600 leading-relaxed text-base">
+              {feature.description}
+            </p>
+          </div>
+
+          <div
+            className="flex items-center text-orange-600 font-black group/link pt-8 mt-6 border-t border-gray-50 uppercase text-xs tracking-widest"
+          >
+            <span className="relative">
+              LEARN MORE
+              <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-orange-500 group-hover/link:w-full transition-all duration-300" />
+            </span>
+            <ArrowRight className="w-4 h-4 ml-2 transform group-hover/link:translate-x-1 transition-transform" />
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };
 

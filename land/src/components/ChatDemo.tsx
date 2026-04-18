@@ -109,7 +109,7 @@ const AutomatedInstagramChat = () => {
   };
 
   return (
-    <div className="max-w-[420px] h-[600px] mx-auto bg-white shadow-xl flex flex-col rounded-xl overflow-hidden">
+    <div className="w-full max-w-[420px] h-[600px] mx-auto bg-white shadow-xl flex flex-col rounded-xl overflow-hidden">
       {/* Header */}
       <div className="px-4 py-3 border-b flex items-center justify-between bg-gradient-to-r from-orange-500 to-red-600 sticky top-0 z-10">
         <div className="flex items-center space-x-3">

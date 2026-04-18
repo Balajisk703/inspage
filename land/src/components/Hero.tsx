@@ -2,11 +2,14 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Instagram, Star } from "lucide-react";
 import useResponsiveVideo from "../hooks/useResponsiveVideo";
+import AIChatBox from "./AIChatBox";
 
 const Hero = () => {
   const { videoSrc } = useResponsiveVideo();
+  const heroFallbackImage = "/image 68.png";
 
   const [isMobile, setIsMobile] = useState(false);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 1024);
@@ -15,13 +18,22 @@ const Hero = () => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  useEffect(() => {
+    setIsVideoLoaded(false);
+  }, [videoSrc]);
+
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] w-full flex items-end lg:items-center justify-center overflow-hidden bg-black text-white"
+      className="relative min-h-[100svh] w-full flex items-end lg:items-center justify-center overflow-hidden bg-[#f7f1ea] text-white"
     >
       {/* BACKGROUND VIDEO */}
       <div className="absolute inset-0 z-0">
+        <div
+          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-500 ${isVideoLoaded ? "opacity-0" : "opacity-100"
+            }`}
+          style={{ backgroundImage: `url("${heroFallbackImage}")` }}
+        />
         <video
           key={videoSrc}
           src={videoSrc}
@@ -29,7 +41,11 @@ const Hero = () => {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover"
+          preload="auto"
+          poster={heroFallbackImage}
+          onLoadedData={() => setIsVideoLoaded(true)}
+          className={`w-full h-full object-cover transition-opacity duration-500 ${isVideoLoaded ? "opacity-100" : "opacity-0"
+            }`}
         />
         <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
       </div>
@@ -41,7 +57,7 @@ const Hero = () => {
             <Star className="w-2.5 h-2.5 text-white fill-current" />
           </div>
           <span className="text-[11px] font-bold text-orange-600 uppercase tracking-wider whitespace-nowrap">
-            AI-Powered Instagram Growth
+            AI-Powered Instagram Growth & Automation
           </span>
         </div>
       </div>
@@ -61,29 +77,28 @@ const Hero = () => {
                 <Star className="w-2.5 h-2.5 text-white fill-current" />
               </div>
               <span className="text-[11px] font-bold text-orange-600 uppercase tracking-wider">
-                AI-Powered Instagram Growth
+                AI-Powered Instagram Growth & Automation
               </span>
             </div>
 
             {/* Master Headline */}
             <h1 className="text-3xl md:text-5xl lg:text-7xl font-black tracking-tight text-gray-900 leading-[1.1] md:leading-[1.1]">
               <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
-                Boost Your <br />
+                Automate Your <br />
               </span>
               <span className="inline-flex items-center">
-                <Instagram className="w-8 h-8 md:w-14 md:h-14 text-orange-600 mr-2" />
                 <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
-                  Sales
+                  Instagram
                 </span>
               </span> <br />
               <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">
-                Smart Automation
+                With Instaxbot
               </span>
             </h1>
 
             {/* Compact Description */}
             <p className="mt-6 text-sm lg:text-lg text-black max-w-md leading-relaxed font-semibold px-4 lg:px-0">
-              Intelligent automation for smoother Instagram operations and faster growth.
+              AI-powered growth and automated customer engagement that boosts sales and saves hours every day.
             </p>
 
             {/* Button Group */}
@@ -117,6 +132,16 @@ const Hero = () => {
                 <div className="text-[10px] font-bold text-orange-500 uppercase tracking-widest">Success</div>
               </div>
             </div>
+          </motion.div>
+
+          {/* RIGHT SIDE: AI CHAT BOX */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="w-full max-w-[420px] mx-auto lg:mx-0 mt-8 lg:mt-0"
+          >
+            <AIChatBox />
           </motion.div>
         </div>
       </div>

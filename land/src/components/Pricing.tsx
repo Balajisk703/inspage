@@ -5,8 +5,8 @@ import { useMouseParallax } from "../hooks/useMouseParallax";
 
 const plans = {
     monthly: {
-        basic: 799,
-        professional: 1499,
+        basic: "Free Trial",
+        professional: 999,
     },
 };
 
@@ -14,14 +14,16 @@ const features = {
     basic: [
         { name: "Comments Automation", description: "Auto-reply to post comments" },
         { name: "Story Comments Automation", description: "Auto-reply to story comments" },
-        { name: "Basic Analytics", description: "Track engagement metrics" },
         { name: "24/7 Support", description: "Get help when you need it" },
     ],
     professional: [
-        { name: "Advanced Auto-Replies", description: "AI-powered responses" },
-        { name: "Comment Automation", description: "Auto-reply to post comments via DM" },
-        { name: "Product Catalogue in Carousel Format", description: "Showcase products with swipeable carousels" },
-        { name: "Unlimited Contacts & DM, Comments Automation", description: "Engage without limits—no cap on contacts or replies" },
+        { name: "Advanced Auto-Replies to DM", description: "AI-powered responses" },
+        { name: "Comment Automation", description: "Auto-reply to comments" },
+        { name: "Story Automation", description: "Auto-reply to story comments" },
+        { name: "Product Catalogue", description: "Swipeable product carousels" },
+        { name: "Unlimited Contacts & DM", description: "No cap on contacts or replies" },
+        { name: "Chat to Checkout", description: "Complete purchases in Instagram chat" },
+        { name: "Order to Delivery", description: "Manage orders through delivery" },
     ],
 };
 
@@ -91,9 +93,9 @@ const PricingCard = ({ title, price, description, features, mouseX, mouseY, inde
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -5 }}
-            className={`relative p-1 bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl w-full max-w-md flex ${featured ? 'shadow-2xl shadow-orange-500/20' : ''}`}
+            className={`relative p-1 bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl w-full max-w-md flex self-stretch ${featured ? 'shadow-2xl shadow-orange-500/20' : ''}`}
         >
-            <div className="bg-white rounded-xl p-6 relative flex flex-col w-full">
+            <div className="bg-white rounded-xl p-6 relative flex flex-col w-full h-full">
                 <div className="absolute top-0 right-0 transform translate-x-2 -translate-y-2">
                     <motion.div
                         initial={{ rotate: 0 }}
@@ -104,18 +106,24 @@ const PricingCard = ({ title, price, description, features, mouseX, mouseY, inde
                     </motion.div>
                 </div>
 
-                <h3 className="text-xl font-bold text-gray-900">{title}</h3>
-                <p className="mt-2 text-gray-500">{description}</p>
+                <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+                <p className="mt-2 text-sm text-gray-500">{description}</p>
 
                 <div className="mt-6">
                     <div className="flex items-baseline">
-                        <span className="text-5xl font-bold">₹{price}</span>
-                        <span className="ml-2 text-gray-500">/month</span>
+                        {typeof price === "number" ? (
+                            <>
+                                <span className="text-3xl font-bold">&#8377;{price}</span>
+                                <span className="ml-2 text-sm text-gray-500">/month</span>
+                            </>
+                        ) : (
+                            <span className="text-3xl font-bold">{price}</span>
+                        )}
                     </div>
                 </div>
 
                 <div className="mt-8 flex-grow">
-                    <div className="bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-4">
+                    <div className="bg-gradient-to-r from-orange-50 to-red-50 rounded-xl p-4 h-full">
                         <h4 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wider">INCLUDED FEATURES</h4>
                         <ul className="space-y-4">
                             {features.map((feature: any, idx: number) => (
@@ -130,8 +138,8 @@ const PricingCard = ({ title, price, description, features, mouseX, mouseY, inde
                                         <Check className="w-4 h-4 text-orange-500 shrink-0" />
                                     </div>
                                     <div>
-                                        <p className="font-medium text-gray-900 line-height-tight">{feature.name}</p>
-                                        <p className="text-sm text-gray-500">{feature.description}</p>
+                                        <p className="text-sm font-medium text-gray-900 line-height-tight">{feature.name}</p>
+                                        <p className="text-xs text-gray-500">{feature.description}</p>
                                     </div>
                                 </motion.li>
                             ))}
@@ -139,9 +147,12 @@ const PricingCard = ({ title, price, description, features, mouseX, mouseY, inde
                     </div>
                 </div>
 
-                <button className="mt-8 w-full bg-gradient-to-r from-orange-500 to-red-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-orange-600 hover:to-red-700 transition-all group relative overflow-hidden">
+                <a
+                    href="https://app.instaxbot.com/login"
+                    className="mt-8 w-full block text-center bg-gradient-to-r from-orange-500 to-red-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-orange-600 hover:to-red-700 transition-all group relative overflow-hidden"
+                >
                     <span className="relative z-10">Get Started</span>
-                </button>
+                </a>
             </div>
         </motion.div>
     );

@@ -1,4 +1,4 @@
-npm run dev@keyframes float {
+@keyframes float {
   0% {
     transform: translateY(0px);
   }

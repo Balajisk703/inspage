@@ -82,15 +82,17 @@ const Navbar = () => {
             >
               <div className="relative">
                 <div className="absolute -inset-3 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-full blur-md" />
-                <img
-                  src="/icons/logo.png"
-                  alt="InstaXbot Logo"
-                  className="w-8 h-8 relative object-contain"
-                />
+                <div className="relative bg-white rounded-xl p-1.5 shadow-sm">
+                  <img
+                    src="/icons/logo.png"
+                    alt="InstaXbot Logo"
+                    className="w-8 h-8 object-contain"
+                  />
+                </div>
               </div>
               <div className="flex items-center">
-                <span className="text-xl font-black text-gray-900 tracking-tight">InstaX</span>
-                <span className="text-xl font-bold text-gray-900/80 tracking-tight">bot</span>
+                <span className="text-xl font-black text-gray-900 tracking-tight">INSTA</span>
+                <span className="text-xl font-bold text-[#ea580c] tracking-tight ml-0.5">XBOT</span>
               </div>
             </motion.div>
 
@@ -179,13 +181,13 @@ const Navbar = () => {
                 ))}
                 <div className="grid grid-cols-2 gap-3 pt-4 px-2 pb-2">
                   <a
-                    href="https://app.instaxbot.com/login"
+                    href="https://app.ciphergate.com/login"
                     className="flex justify-center items-center py-3 rounded-xl border-2 border-gray-100 text-[#334155] font-bold text-sm"
                   >
                     Login
                   </a>
                   <a
-                    href="https://app.instaxbot.com/signup"
+                    href="https://app.ciphergate.com/signup"
                     className="flex justify-center items-center py-3 rounded-xl bg-gradient-to-r from-[#FF5722] to-[#D32F2F] text-white font-bold text-sm shadow-lg shadow-orange-100"
                   >
                     Sign Up

@@ -35,7 +35,7 @@ const Contact = () => {
                         Ready to <span className="bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent">Automate?</span>
                     </h2>
                     <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Get in touch with us to learn how InstaXBot can transform your Instagram presence.
+                        Get in touch with us to learn how Instaxbot can transform your Instagram presence.
                     </p>
                 </motion.div>
 
@@ -50,21 +50,40 @@ const Contact = () => {
                         className="space-y-8"
                     >
                         {[
-                            { icon: Mail, title: "Email Us", text: "support@instaxbot.com" },
+                            { icon: Mail, title: "Email Us", text: "techvaseegrah@gmail.com" },
                             { icon: MessageCircle, title: "Live Chat", text: "Available 24/7 on our dashboard" },
-                            { icon: Instagram, title: "Instagram DM", text: "@instaxbot" },
-                            { icon: Send, title: "WhatsApp", text: "+1 (234) 567-890" }
-                        ].map((item, idx) => (
-                            <div key={idx} className="flex items-start space-x-4">
-                                <div className="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center flex-shrink-0">
-                                    <item.icon className="w-6 h-6 text-orange-600" />
+                            { icon: Instagram, title: "Instagram DM", text: "app.instaxbot.com", link: "https://app.instaxbot.com/login" },
+                            { icon: Send, title: "WhatsApp", text: "+91 90474 84484" }
+                        ].map((item, idx) => {
+                            const Content = (
+                                <>
+                                    <div className="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                                        <item.icon className="w-6 h-6 text-orange-600" />
+                                    </div>
+                                    <div>
+                                        <h4 className="text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors">{item.title}</h4>
+                                        <p className="text-gray-600">{item.text}</p>
+                                    </div>
+                                </>
+                            );
+
+                            return item.link ? (
+                                <a
+                                    key={idx}
+                                    href={item.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-start space-x-4 group cursor-pointer"
+                                >
+                                    {Content}
+                                </a>
+                            ) : (
+                                <div key={idx} className="flex items-start space-x-4">
+                                    {Content}
                                 </div>
-                                <div>
-                                    <h4 className="text-xl font-bold text-gray-900">{item.title}</h4>
-                                    <p className="text-gray-600">{item.text}</p>
-                                </div>
-                            </div>
-                        ))}
+                            );
+                        })}
+
                     </motion.div>
 
                     {/* Contact Form */}
@@ -90,7 +109,7 @@ const Contact = () => {
                                 <input
                                     type="email"
                                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition-all"
-                                    placeholder="your@email.com"
+                                    placeholder="techvaseegrah@gmail.com"
                                 />
                             </div>
                             <div>
